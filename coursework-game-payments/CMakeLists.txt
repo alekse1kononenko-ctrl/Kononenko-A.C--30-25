@@ -85,18 +85,19 @@ if(GAME_PAYMENTS_BUILD_DEMO)
     configure_file("${nlohmann_json_SOURCE_DIR}/LICENSE.MIT" "${CMAKE_CURRENT_BINARY_DIR}/json-LICENSE.txt" COPYONLY)
     configure_file(LICENSE "${CMAKE_CURRENT_BINARY_DIR}/project-LICENSE.txt" COPYONLY)
     set(demo_resources
-        assets/NotoSans-Regular.ttf assets/NotoSans-OFL.txt
+        assets/Inter-Regular.ttf assets/Inter-SemiBold.ttf assets/Inter-OFL.txt
+        assets/beacon.png assets/shield.png assets/repair.png
         "${CMAKE_CURRENT_BINARY_DIR}/raylib-LICENSE.txt"
         "${CMAKE_CURRENT_BINARY_DIR}/GLFW-LICENSE.md"
         "${CMAKE_CURRENT_BINARY_DIR}/json-LICENSE.txt"
         "${CMAKE_CURRENT_BINARY_DIR}/project-LICENSE.txt")
     set_source_files_properties(${demo_resources} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-    add_executable(Outpost MACOSX_BUNDLE app/main.cpp ${demo_resources})
+    add_executable(Outpost MACOSX_BUNDLE app/main.cpp app/shop_view.cpp ${demo_resources})
     target_link_libraries(Outpost PRIVATE game_payments_json raylib)
     set_target_properties(Outpost PROPERTIES
         CXX_EXTENSIONS OFF
         MACOSX_BUNDLE_BUNDLE_NAME "Форпост"
         MACOSX_BUNDLE_GUI_IDENTIFIER "org.alekse1kononenko.outpost"
-        MACOSX_BUNDLE_BUNDLE_VERSION "1.0.0"
-        MACOSX_BUNDLE_SHORT_VERSION_STRING "1.0.0")
+        MACOSX_BUNDLE_BUNDLE_VERSION "1.1.0"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "1.1.0")
 endif()
