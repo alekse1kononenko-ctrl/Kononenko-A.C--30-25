@@ -39,7 +39,7 @@ class Machine:
             value & CELL_MASK).to_bytes(CELL_BYTES, 'little')
 
     def execute(self, command):
-        """Выполнить загрузку, косвенное чтение либо запись со смещением."""
+        """Выполнить загрузку, чтение, запись либо сложение."""
         name = command['op']
         if name == 'load':
             self.write(command['C'], command['B'])
@@ -48,8 +48,11 @@ class Machine:
         elif name == 'write':
             address = self.read(command['C']) + command['D']
             self.write(address, self.read(command['B']))
+        elif name == 'add':
+            value = self.read(command['C']) + self.read(command['D'])
+            self.write(command['B'], value)
         else:
-            raise ValueError('Вычислительная команда пока не реализована.')
+            raise ValueError('Неизвестная команда исполнения.')
 
     def run(self):
         """Декодировать команды из общей памяти до конца исходного образа."""
